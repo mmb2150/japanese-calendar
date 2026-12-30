@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6cbd8">
+<meta name="description" content="ปฏิทินวันพิเศษญี่ปุ่น วันเทศกาลและวันน่ารัก พร้อมแก้ไขและบันทึกได้">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ปฏิทินวันพิเศษญี่ปุ่น ♡</title>
+<style>
+:root{
+ --pink:#f6cbd8;--pink2:#fff0f4;--pink3:#e9aebe;--turq:#9edbd5;--turq2:#e8f8f5;
+ --brown:#76584e;--brown2:#a17d70;--cream:#fffaf5;--ink:#594640;--white:#fff;
+ --shadow:0 8px 24px rgba(118,88,78,.11);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10px 10px,rgba(118,88,78,.13) 1.2px,transparent 1.5px) 0 0/18px 18px,var(--cream);color:var(--ink);font-family:"Noto Sans Thai",Tahoma,sans-serif}
+header{padding:30px 18px 24px;text-align:center;background:linear-gradient(135deg,var(--pink2),#fff,var(--turq2));border-bottom:3px dotted var(--brown2)}
+h1{margin:0;font-size:clamp(24px,5vw,38px);letter-spacing:.02em}
+.subtitle{margin:8px 0 0;color:var(--brown2);font-size:14px}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{border:1.5px solid var(--pink3);background:var(--white);border-radius:14px;padding:9px 13px;cursor:pointer;box-shadow:0 3px 0 rgba(118,88,78,.07);transition:.15s}
+button:hover{transform:translateY(-2px);background:var(--pink2)}
+button.primary{background:var(--pink);font-weight:700}
+button.teal{background:var(--turq2);border-color:var(--turq)}
+select,input{border:1.5px solid #e7c9c5;border-radius:12px;padding:9px;background:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.panel{background:rgba(255,255,255,.94);border:2px solid #f0d8d8;border-radius:22px;padding:17px;box-shadow:var(--shadow)}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.month-head h2{margin:0;font-size:23px}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekdays div{text-align:center;font-size:12px;color:var(--brown2);font-weight:700;padding:5px 0}
+.day{min-height:84px;border:1px solid #f0dddd;border-radius:13px;background:#fffdfc;padding:7px;text-align:left;position:relative;overflow:hidden}
+.day.muted{opacity:.35;background:#faf7f5}
+.day.today{outline:2px solid var(--turq);background:var(--turq2)}
+.day.selected{border:2px solid var(--pink3);background:var(--pink2)}
+.day .num{font-weight:700;font-size:14px}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pink3)}
+.dot.t{background:#69bdb4}.dot.b{background:var(--brown2)}
+.event-mini{font-size:10px;line-height:1.25;margin-top:4px;display:block;overflow:hidden;max-height:26px}
+.side h2{font-size:20px;margin:0 0 12px}
+.empty{color:#a58b82;font-size:14px;line-height:1.7}
+.event-card{border:1px dashed #d9b9b1;border-radius:15px;padding:12px;margin:9px 0;background:#fffaf9}
+.event-card h3{font-size:17px;margin:0 0 5px}
+.meta{font-size:12px;color:#9a776d;margin-bottom:7px}
+.event-card p{font-size:14px;line-height:1.65;margin:6px 0}
+.tag{display:inline-block;background:var(--turq2);border-radius:20px;padding:3px 8px;font-size:11px;margin:2px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.small{font-size:12px;padding:6px 9px}
+.search{width:min(100%,230px)}
+.note{font-size:12px;line-height:1.6;color:#94766c;margin-top:12px}
+.list{display:grid;gap:8px;margin-top:12px}
+.list button{text-align:left;box-shadow:none;border-color:#f0dddd}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 70px #4c342c55;color:var(--ink)}
+dialog::backdrop{background:#4a342c66;backdrop-filter:blur(3px)}
+.modal{padding:20px;background:linear-gradient(145deg,#fff,var(--pink2))}
+.modal h2{margin:0 0 12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;margin:8px 0;font-size:13px}
+.field.full{grid-column:1/-1}
+.field input,.field textarea,.field select{width:100%}
+textarea{min-height:90px;resize:vertical;border:1.5px solid #e7c9c5;border-radius:12px;padding:10px;background:#fff}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.status{font-size:12px;color:#679b92}
+footer{text-align:center;font-size:12px;color:#a18479;margin-top:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.day{min-height:68px;padding:5px}.event-mini{display:none}.panel{padding:12px}}
+@media(max-width:420px){.weekdays,.days{gap:3px}.day{min-height:57px;border-radius:9px}.day .num{font-size:12px}.dots{margin-top:5px}.month-head h2{font-size:18px}}
+
+/* Animated kawaii interactions */
+body{overflow-x:hidden}
+header{position:relative;overflow:hidden;isolation:isolate}
+header:before,header:after{content:"";position:absolute;width:130px;height:130px;border:2px dashed rgba(118,88,78,.22);border-radius:50%;z-index:-1;animation:orbit 18s linear infinite}
+header:before{left:5%;top:-55px}header:after{right:7%;bottom:-75px;width:165px;height:165px;animation-direction:reverse}
+h1{animation:titlePop .8s cubic-bezier(.2,1.6,.4,1) both}
+.subtitle{animation:fadeUp .9s .15s both}
+.panel{transition:transform .35s,box-shadow .35s}.panel:hover{box-shadow:0 14px 34px rgba(118,88,78,.16)}
+.day{transform-origin:center;transition:transform .22s cubic-bezier(.2,1.5,.4,1),background .2s,box-shadow .2s}
+.day:hover{transform:translateY(-5px) rotate(-2deg) scale(1.04);z-index:2;box-shadow:0 8px 16px rgba(118,88,78,.14)}
+.day:active{transform:scale(.93) rotate(2deg)}.day.selected{animation:selectBounce .35s}
+.event-card{animation:cardIn .4s cubic-bezier(.2,1.3,.4,1) both}
+button{transition:transform .18s cubic-bezier(.2,1.5,.4,1),box-shadow .18s,background .18s}
+button:active{transform:scale(.94)}
+.dot{animation:dotPulse 2s ease-in-out infinite}.dot:nth-child(2){animation-delay:.3s}.dot:nth-child(3){animation-delay:.6s}
+#calendar{transition:opacity .18s,transform .18s}#calendar.changing{opacity:0;transform:translateX(12px)}
+.floaty{position:fixed;pointer-events:none;z-index:5;font-size:18px;opacity:.6;animation:floatAcross 9s ease-in-out infinite}
+.floaty.f1{left:3%;top:34%;animation-delay:-2s}.floaty.f2{right:4%;top:68%;animation-delay:-5s}.floaty.f3{right:12%;top:18%;animation-delay:-7s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes titlePop{0%{opacity:0;transform:translateY(-16px) scale(.85)}70%{transform:translateY(3px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes selectBounce{0%{transform:scale(.92)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+@keyframes floatAcross{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(22deg)}}
+@keyframes popOpen{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+#dayPopup{border:2px solid var(--pink3);border-radius:24px;background:linear-gradient(145deg,#fff,var(--pink2));padding:0;width:min(520px,calc(100% - 24px))}
+#dayPopup[open]{animation:popOpen .28s cubic-bezier(.2,1.3,.4,1)}
+.popup-inner{padding:20px;max-height:78vh;overflow:auto}
+.popup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.popup-top h2{margin:0;font-size:21px}.popup-close{border-radius:50%;width:36px;height:36px;padding:0;font-size:20px}
+.popup-date{color:#9a776d;font-size:12px;margin:5px 0 12px}
+.popup-copy{font-size:14px;line-height:1.75;white-space:pre-line}
+.spark{position:fixed;z-index:99;pointer-events:none;font-size:17px;animation:sparkFly .75s ease-out forwards}
+@keyframes sparkFly{from{opacity:1;transform:translate(0,0) scale(.7)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(140deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floaty f1">✦</div><div class="floaty f2">♡</div><div class="floaty f3">✿</div>
+<header>
+ <h1>ปฏิทินวันพิเศษญี่ปุ่น ♡</h1>
+ <p class="subtitle">วันเทศกาล วันน่ารัก และวันเล่นคำ — ปรับแต่งปฏิทินในแบบของคุณได้</p>
+</header>
+<main class="wrap">
+ <div class="toolbar">
+  <div class="controls">
+   <button id="prev">‹ เดือนก่อน</button><button id="today" class="teal">วันนี้</button><button id="next">เดือนถัดไป ›</button>
+   <select id="year" aria-label="เลือกปี"></select>
+  </div>
+  <div class="controls">
+   <input id="search" class="search" placeholder="ค้นหาชื่อวัน...">
+   <button class="primary" id="add">＋ เพิ่มวันพิเศษ</button>
+   <button class="teal" id="installApp" hidden>ติดตั้งแอป</button>
+  </div>
+ </div>
+ <div class="layout">
+  <section class="panel">
+   <div class="month-head"><h2 id="monthTitle"></h2><span class="status">● บันทึกในเครื่องอัตโนมัติ</span></div>
+   <div class="weekdays"><div>อา.</div><div>จ.</div><div>อ.</div><div>พ.</div><div>พฤ.</div><div>ศ.</div><div>ส.</div></div>
+   <div class="days" id="calendar"></div>
+   <p class="note">แตะวันที่เพื่อดูรายละเอียด แตะชื่อวันเพื่อเปิดข้อมูลฉบับเต็ม จุดสีชมพู/เขียว/น้ำตาลใช้แยกกลุ่มวันโดยประมาณ</p>
+  </section>
+  <aside class="panel side">
+   <h2 id="detailTitle">เลือกวันที่ในปฏิทิน</h2>
+   <div id="details" class="empty">เมื่อเลือกวันที่ รายการวันพิเศษของวันนั้นจะแสดงตรงนี้ พร้อมคำอธิบายและสิ่งที่คนนิยมทำ</div>
+   <div class="divider"></div>
+   <h2 style="margin-top:20px">วันพิเศษที่ตรงกับคำค้น</h2>
+   <div id="searchResults" class="list"><span class="empty">พิมพ์คำค้นเพื่อค้นหาตลอดทั้งปี</span></div>
+  </aside>
+ </div>
+ <footer>ข้อมูลตั้งต้นรวบรวมจากรายการวันพิเศษที่ให้ไว้ก่อนหน้า · วันเล่นคำบางวันไม่ใช่วันหยุดราชการหรือวันสำคัญระดับประเทศ</footer>
+</main>
+<dialog id="dayPopup"><div class="popup-inner">
+ <div class="popup-top"><div><h2 id="popupTitle"></h2><div id="popupDate" class="popup-date"></div></div><button class="popup-close" id="popupClose" aria-label="ปิด">×</button></div>
+ <div id="popupBody" class="popup-copy"></div>
+ <div class="actions" style="margin-top:16px"><button class="primary" id="popupEdit">แก้ไขวันนี้</button><button id="popupDone">ปิดหน้าต่าง</button></div>
+</div></dialog>
+<dialog id="editor">
+ <form method="dialog" class="modal" id="eventForm">
+  <h2 id="formTitle">เพิ่มวันพิเศษ</h2>
+  <div class="formgrid">
+   <label class="field">วันที่ (วัน)<input id="fday" type="number" min="1" max="31" required></label>
+   <label class="field">เดือน<select id="fmonth"></select></label>
+   <label class="field full">ชื่อวันพิเศษ<input id="fname" required placeholder="เช่น วันทานาบาตะ"></label>
+   <label class="field">ชื่อภาษาญี่ปุ่น / คำเรียก<input id="fjp" placeholder="Tanabata"></label>
+   <label class="field">ประเภท<select id="ftype"><option>เทศกาล / วัฒนธรรม</option><option>วันเล่นคำ</option><option>อาหาร / สิ่งของ</option><option>ความรัก / ความสัมพันธ์</option><option>วันสากล / ฤดูกาล</option><option>อื่น ๆ</option></select></label>
+   <label class="field full">คำอธิบาย<textarea id="fdesc" placeholder="วันนี้คือวันอะไร? มีที่มาอย่างไร?"></textarea></label>
+   <label class="field full">สิ่งที่คนนิยมทำ<textarea id="fdo" placeholder="• เขียนคำอธิษฐาน...&#10;• ตกแต่ง..."></textarea></label>
+   <label class="field full">หมายเหตุ / ความน่าเชื่อถือ<textarea id="fnote" placeholder="เช่น เป็นวันเล่นคำ ไม่ใช่วันหยุดราชการ"></textarea></label>
+  </div>
+  <div class="modal-actions"><button type="button" id="cancel">ยกเลิก</button><button type="submit" class="primary">บันทึก</button></div>
+ </form>
+</dialog>
+<script>
+const months=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const seed=[
+[1,1,'วันขึ้นปีใหม่','元日 / Ganjitsu','เทศกาล / วัฒนธรรม','วันแรกของปีใหม่ญี่ปุ่น เป็นวันหยุดราชการและเป็นหนึ่งในเทศกาลสำคัญที่สุด','• ไปศาลเจ้าหรือวัดเพื่อขอพรปีใหม่ (ฮัตสึโมเดะ)\n• รับประทานอาหารปีใหม่ที่เรียกว่าโอเซจิ\n• ส่งการ์ดอวยพรปีใหม่','วันหยุดราชการ'],
+[5,1,'วันสตรอว์เบอร์รี','いちごの日 / Ichigo no Hi','อาหาร / สิ่งของ','วันเล่นคำจากเสียง ichigo ซึ่งหมายถึงสตรอว์เบอร์รี','• รับประทานขนมสตรอว์เบอร์รี\n• ซื้อเค้กหรือของหวานรสสตรอว์เบอร์รี','วันเล่นคำ'],
+[22,1,'วันแกงกะหรี่','カレーの日 / Curry no Hi','อาหาร / สิ่งของ','วันที่เกี่ยวข้องกับวัฒนธรรมการรับประทานแกงกะหรี่ในโรงเรียนญี่ปุ่น','• รับประทานข้าวแกงกะหรี่\n• ลองทำแกงกะหรี่สูตรที่ชอบ','วันอาหาร'],
+[9,2,'วันเนื้อสัตว์','肉の日 / Niku no Hi','อาหาร / สิ่งของ','วันที่ 9/2 อ่านเล่นคำได้ว่า niku ซึ่งแปลว่าเนื้อ','• ร้านอาหารบางแห่งจัดโปรโมชันเมนูเนื้อ\n• รับประทานยากินิกุหรือสเต๊ก','วันเล่นคำ'],
+[14,2,'วันวาเลนไทน์','バレンタインデー','ความรัก / ความสัมพันธ์','วันแสดงความรัก ในธรรมเนียมญี่ปุ่นนิยมมอบช็อกโกแลต โดยมีทั้งช็อกโกแลตให้คนรัก เพื่อน และให้ตัวเอง','• มอบช็อกโกแลต\n• ทำขนมให้คนพิเศษ','ธรรมเนียมร่วมสมัย'],
+[22,2,'วันแมว','猫の日 / Neko no Hi','วันเล่นคำ','เลข 2 อ่านพ้องเสียงกับ にゃん (nyan) ที่เลียนเสียงแมว จึงเป็นวันแมว 2/22','• เล่นกับแมวหรือให้ขนมแมว\n• แชร์ภาพแมว\n• ร้านค้าจัดสินค้าและกิจกรรมธีมแมว','วันเล่นคำที่รู้จักแพร่หลาย'],
+[3,3,'ฮินะมัตสึริ / วันเด็กผู้หญิง','ひな祭り / Hinamatsuri','เทศกาล / วัฒนธรรม','เทศกาลขอให้เด็กผู้หญิงเติบโตอย่างมีสุขภาพดีและมีความสุข','• จัดตุ๊กตาฮินะดั้งเดิม\n• รับประทานขนมฮินะอาราเระและอาหารตามเทศกาล','เทศกาลดั้งเดิม'],
+[9,3,'วันขอบคุณ','サンキューの日 / Thank You Day','ความรัก / ความสัมพันธ์','วันเล่นคำจาก 3/9 ที่อ่านได้คล้าย thank you','• กล่าวขอบคุณคนรอบตัว\n• เขียนการ์ดหรือส่งข้อความขอบคุณ','วันเล่นคำ'],
+[14,3,'ไวต์เดย์','ホワイトデー / White Day','ความรัก / ความสัมพันธ์','วันที่ผู้ที่ได้รับช็อกโกแลตในวันวาเลนไทน์มอบของตอบแทนกลับ โดยนิยมให้ขนมและของขวัญ','• มอบคุกกี้ มาร์ชเมลโลว์ ลูกอม หรือของขวัญ\n• นัดพบคนรัก','ธรรมเนียมร่วมสมัย'],
+[14,3,'วันพาย','パイの日 / Pi Day','อาหาร / สิ่งของ','วันที่ 3/14 สอดคล้องกับตัวเลข 3.14 ซึ่งเป็นค่าประมาณของพาย (π)','• รับประทานพาย\n• ทำกิจกรรมคณิตศาสตร์สนุก ๆ','วันสากลที่นิยมในหลายประเทศ'],
+[27,3,'วันซากุระ','さくらの日 / Sakura no Hi','เทศกาล / วัฒนธรรม','วันที่ระลึกถึงดอกซากุระและฤดูชมดอกไม้','• ไปฮานามิหรือชมซากุระ\n• ถ่ายภาพใต้ต้นซากุระ','วันตามปฏิทินวันครบรอบ'],
+[1,4,'วันโกหก','エイプリルフール','อื่น ๆ','วันที่นิยมเล่นมุกหรือแกล้งกันด้วยเรื่องโกหกที่ไม่ทำให้ใครเดือดร้อน','• เล่นมุกกับเพื่อน\n• ทำประกาศตลก ๆ','วันสากล'],
+[6,4,'วันปราสาท','城の日 / Shiro no Hi','เทศกาล / วัฒนธรรม','วันเล่นคำจาก 4/6 ที่อ่านได้ว่า shiro (ปราสาท)','• เยี่ยมชมปราสาท\n• เรียนรู้ประวัติศาสตร์ปราสาทญี่ปุ่น','วันเล่นคำ'],
+[8,4,'ฮานะมัตสึริ','花まつり / Hana Matsuri','เทศกาล / วัฒนธรรม','เทศกาลทางพุทธศาสนาที่ระลึกถึงวันประสูติของพระพุทธเจ้าในญี่ปุ่น','• ประดับดอกไม้\n• ร่วมพิธีสรงน้ำพระพุทธรูป','เทศกาลทางศาสนา'],
+[22,4,'วันคุ้มครองโลก','アースデイ / Earth Day','วันสากล / ฤดูกาล','วันรณรงค์ให้ตระหนักถึงสิ่งแวดล้อม','• เก็บขยะหรือปลูกต้นไม้\n• ลดการใช้พลาสติก','วันสากล'],
+[4,5,'วันสีเขียว','みどりの日 / Midori no Hi','เทศกาล / วัฒนธรรม','วันหยุดราชการที่ให้ความสำคัญกับธรรมชาติและความอุดมสมบูรณ์ของสิ่งแวดล้อม','• ออกไปชมธรรมชาติ\n• ทำกิจกรรมเกี่ยวกับสิ่งแวดล้อม','วันหยุดราชการ'],
+[5,5,'วันเด็กญี่ปุ่น','こどもの日 / Kodomo no Hi','เทศกาล / วัฒนธรรม','วันหยุดราชการเพื่ออธิษฐานให้เด็กทุกคนเติบโตแข็งแรงและมีความสุข ปัจจุบันเป็นวันเด็กโดยรวม ไม่ใช่เฉพาะเด็กผู้ชาย','• แขวนธงปลาคาร์ปโคอิโนโบริ\n• ประดับหมวกเกราะคาบูโตะ\n• รับประทานขนมคาชิวะโมจิ','วันหยุดราชการ'],
+[9,5,'วันไอศกรีม','アイスクリームの日','อาหาร / สิ่งของ','วันครบรอบที่เกี่ยวข้องกับการเผยแพร่ไอศกรีมในญี่ปุ่น','• รับประทานไอศกรีม\n• ร้านค้าบางแห่งจัดกิจกรรมหรือโปรโมชัน','วันอาหาร'],
+[23,5,'วันจูบ','キスの日 / Kiss Day','ความรัก / ความสัมพันธ์','วันครบรอบที่ถูกใช้ในญี่ปุ่นเกี่ยวกับการจูบและวัฒนธรรมภาพยนตร์','• มอบจูบให้คนรัก\n• ใช้เป็นธีมวาดภาพหรือเรื่องราวโรแมนติก','วันครบรอบเชิงวัฒนธรรม'],
+[29,5,'วันกิโมโน','呉服の日 / Gofuku no Hi','อาหาร / สิ่งของ','วันเล่นคำจาก 5/29 ที่อ่านได้คล้าย go-fu-ku ซึ่งเชื่อมโยงกับเสื้อผ้าและกิโมโน','• สวมกิโมโนหรือยูกาตะ\n• เรียนรู้วิธีแต่งกายแบบญี่ปุ่น','วันเล่นคำ'],
+[1,6,'วันภาพถ่าย','写真の日 / Shashin no Hi','อื่น ๆ','วันเกี่ยวกับประวัติศาสตร์การถ่ายภาพในญี่ปุ่น','• ถ่ายภาพเก็บความทรงจำ\n• จัดอัลบั้มภาพ','วันครบรอบ'],
+[4,6,'วันแมลง','虫の日 / Mushi no Hi','วันเล่นคำ','วันที่ 6/4 เล่นเสียงเป็น mushi ซึ่งหมายถึงแมลง','• สังเกตแมลงในธรรมชาติ\n• เรียนรู้เรื่องแมลงและระบบนิเวศ','วันเล่นคำ'],
+[6,6,'วันแห่งศิลปะดั้งเดิม','邦楽の日など','อื่น ๆ','มีวันครบรอบเฉพาะกลุ่มที่เกี่ยวกับศิลปะและวัฒนธรรมญี่ปุ่นในวันนี้ รายการนี้ควรตรวจสอบชื่อกิจกรรมให้ตรงกับแหล่งที่ใช้อ้างอิงก่อนนำไปใช้จริง','• ชมการแสดงหรือเรียนรู้ศิลปะญี่ปุ่น','ข้อมูลตั้งต้นเดิมไม่ชัดเจน'],
+[21,6,'วันครีษมายัน','夏至 / Geshi','วันสากล / ฤดูกาล','วันที่ช่วงกลางวันยาวที่สุดโดยประมาณของปีในซีกโลกเหนือ','• สังเกตช่วงกลางวันยาว\n• ใช้เวลาอยู่กลางแจ้ง','วันตามฤดูกาล'],
+[7,7,'ทานาบาตะ','七夕 / Tanabata','เทศกาล / วัฒนธรรม','เทศกาลแห่งดวงดาว เล่าถึงโอริฮิเมะและฮิโกโบชิที่ได้พบกันปีละครั้งตามตำนาน','• เขียนคำอธิษฐานบนกระดาษทันซาคุ (Tanzaku) แล้วแขวนบนกิ่งไผ่\n• ประดับริ้วกระดาษและของตกแต่ง\n• บางพื้นที่จัดขบวนแห่ งานเทศกาล ร้านอาหาร และผู้คนสวมยูกาตะ เช่น เทศกาลทานาบาตะที่เซ็นได','วันที่นิยมฉลอง 7 กรกฎาคม บางพื้นที่จัดตามปฏิทินจันทรคติหรือจัดคนละช่วง'],
+[4,7,'วันลูกแพร์','梨の日 / Nashi no Hi','อาหาร / สิ่งของ','วันที่ 7/4 เล่นเสียงได้คล้าย nashi ซึ่งหมายถึงลูกแพร์ญี่ปุ่น','• รับประทานลูกแพร์ญี่ปุ่น\n• ลองขนมหรือน้ำผลไม้จากลูกแพร์','วันเล่นคำ'],
+[10,7,'วันนัตโตะ','納豆の日 / Natto no Hi','อาหาร / สิ่งของ','วันที่ 7/10 เล่นเสียงเป็น natto','• รับประทานนัตโตะกับข้าว\n• ลองเมนูนัตโตะรูปแบบต่าง ๆ','วันเล่นคำ'],
+[13,7,'วัน Nice Day','ナイスの日 / Nice no Hi','อื่น ๆ','วันเล่นคำจาก 7/13 ที่อ่านเป็นคำว่า nice ได้','• มองหาสิ่งดี ๆ รอบตัว\n• ชื่นชมคนอื่นหรือทำเรื่องดี ๆ','วันเล่นคำ'],
+[14,7,'วันทานตะวัน','ひまわりの日 / Himawari no Hi','อื่น ๆ','วันครบรอบที่เชื่อมโยงกับดาวเทียม Himawari ของญี่ปุ่น ไม่ใช่วันดอกทานตะวันโดยตรง','• เรียนรู้เรื่องดาวเทียมพยากรณ์อากาศ','แก้ความคลาดเคลื่อนจากรายการเดิม'],
+[2,8,'วันน้ำผึ้ง','はちみつの日 / Hachimitsu no Hi','อาหาร / สิ่งของ','วันที่ 8/3 เล่นเสียงเป็น hachimitsu ซึ่งหมายถึงน้ำผึ้ง','• รับประทานอาหารหรือขนมที่ใช้น้ำผึ้ง\n• เรียนรู้เรื่องผึ้ง','วันเล่นคำ'],
+[4,8,'วันตะเกียบ','箸の日 / Hashi no Hi','อาหาร / สิ่งของ','วันที่ 8/4 เล่นเสียงเป็น hashi ซึ่งหมายถึงตะเกียบ','• ใช้ตะเกียบอย่างใส่ใจ\n• เรียนรู้มารยาทการใช้ตะเกียบ','วันเล่นคำ'],
+[7,8,'วันดอกไม้','花の日 / Hana no Hi','อื่น ๆ','วันที่ 8/7 เล่นเสียงเป็น hana ซึ่งหมายถึงดอกไม้','• มอบดอกไม้\n• จัดแจกันหรือปลูกดอกไม้','วันเล่นคำ'],
+[8,8,'วันแมว / วันเลข 8','世界猫の日など','อื่น ๆ','วันที่ 8 สิงหาคมเป็นวันแมวสากล (International Cat Day) ส่วนการเรียกว่า “วันคุณย่า” หรือวันหน้าอกไม่ใช่ความหมายมาตรฐานของวันนี้','• ดูแลแมวและสนับสนุนสวัสดิภาพสัตว์','วันสากล'],
+[11,8,'วันภูเขา','山の日 / Yama no Hi','เทศกาล / วัฒนธรรม','วันหยุดราชการเพื่อให้ผู้คนคุ้นเคยกับภูเขาและเห็นคุณค่าของธรรมชาติ','• เดินเขา\n• เที่ยวชมธรรมชาติ','วันหยุดราชการ'],
+[31,8,'วันผัก','野菜の日 / Yasai no Hi','อาหาร / สิ่งของ','วันที่ 8/31 เล่นเสียงเป็น yasai ซึ่งหมายถึงผัก','• รับประทานผักให้หลากหลาย\n• ทำอาหารจากผัก','วันเล่นคำ'],
+[3,9,'วันเตียง','ベッドの日','อาหาร / สิ่งของ','วันครบรอบที่ใช้ส่งเสริมเรื่องเตียงและการนอนหลับ','• จัดเตียงและเครื่องนอน\n• ใส่ใจคุณภาพการนอน','วันครบรอบเฉพาะกลุ่ม'],
+[9,9,'โจโย โนะ เซ็กกุ','重陽の節句 / Choyo no Sekku','เทศกาล / วัฒนธรรม','หนึ่งในห้าเทศกาลประจำฤดูกาลของญี่ปุ่น เรียกอีกอย่างว่าเทศกาลดอกเก๊กฮวย','• ประดับดอกเก๊กฮวย\n• รับประทานอาหารหรือเครื่องดื่มที่เกี่ยวข้องกับเก๊กฮวย','เทศกาลดั้งเดิม'],
+[9,9,'วันป้องกันภัยพิบัติฉุกเฉิน','救急の日 / Kyukyu no Hi','อื่น ๆ','วันที่ 9/9 เล่นเสียงเป็น kyukyu ซึ่งหมายถึงการแพทย์ฉุกเฉิน','• ทบทวนการปฐมพยาบาล\n• เรียนรู้การโทรขอความช่วยเหลือฉุกเฉิน','วันรณรงค์'],
+[23,9,'วันศารทวิษุวัต','秋分の日 / Shubun no Hi','วันสากล / ฤดูกาล','วันหยุดราชการที่เกี่ยวข้องกับช่วงกลางวันและกลางคืนยาวใกล้เคียงกัน และการระลึกถึงบรรพบุรุษ','• เยี่ยมสุสานบรรพบุรุษ\n• ใช้เวลากับครอบครัว','วันหยุดราชการ วันที่จริงอาจเปลี่ยนตามปี'],
+[1,10,'วันกาแฟ','コーヒーの日 / Coffee no Hi','อาหาร / สิ่งของ','วันเกี่ยวกับวัฒนธรรมกาแฟและการเริ่มต้นฤดูกาลกาแฟในญี่ปุ่น','• ดื่มกาแฟแก้วโปรด\n• ลองเมล็ดกาแฟชนิดใหม่','วันอาหาร'],
+[2,10,'วันเต้าหู้','豆腐の日 / Tofu no Hi','อาหาร / สิ่งของ','วันที่ 10/2 เล่นเสียงเป็น tofu','• รับประทานเต้าหู้\n• ลองเมนูเต้าหู้ญี่ปุ่น','วันเล่นคำ'],
+[10,10,'วันดวงตา','目の愛護デー / Me no Aigo Day','อื่น ๆ','วันรณรงค์ให้ใส่ใจสุขภาพดวงตา','• พักสายตาจากหน้าจอ\n• ตรวจสุขภาพตาเมื่อถึงเวลา','วันรณรงค์'],
+[22,10,'วันอนิเมะ','アニメの日 / Anime no Hi','อื่น ๆ','วันเกี่ยวกับประวัติศาสตร์และวัฒนธรรมแอนิเมชันญี่ปุ่น','• ดูอนิเมะเรื่องโปรด\n• สนับสนุนผลงานแอนิเมชัน','วันครบรอบ'],
+[27,10,'วันตุ๊กตาหมี','テディベアの日','อาหาร / สิ่งของ','วันตุ๊กตาหมีที่มีการกล่าวถึงในญี่ปุ่นและต่างประเทศ','• กอดตุ๊กตาหมี\n• มอบตุ๊กตาเป็นของขวัญ','วันครบรอบ'],
+[31,10,'ฮาโลวีน','ハロウィン','เทศกาล / วัฒนธรรม','เทศกาลที่ได้รับความนิยมในญี่ปุ่น โดยเฉพาะกิจกรรมแต่งชุดแฟนซีและตกแต่งร้านค้า','• แต่งชุดแฟนซี\n• เดินงานหรือถ่ายภาพธีมฮาโลวีน','กิจกรรมร่วมสมัย'],
+[11,11,'วันป๊อกกี้และเพรตซ์','ポッキー＆プリッツの日','อาหาร / สิ่งของ','วันที่ 11/11 มีแท่งเลขหนึ่งเรียงกันคล้ายขนมแท่ง จึงเป็นวันที่แบรนด์ใช้จัดกิจกรรม','• รับประทานป๊อกกี้หรือเพรตซ์\n• แบ่งขนมกับเพื่อน','วันโปรโมตที่รู้จักแพร่หลาย'],
+[15,11,'ชิจิโกะซัง','七五三 / Shichi-Go-San','เทศกาล / วัฒนธรรม','ธรรมเนียมฉลองการเติบโตของเด็กอายุ 3, 5 และ 7 ปี โดยครอบครัวพาไปศาลเจ้าหรือวัด','• เด็กสวมกิโมโน\n• ไปขอพรและถ่ายภาพครอบครัว\n• รับลูกอมชิโตเสะอาเมะ','ธรรมเนียมดั้งเดิม'],
+[22,11,'วันคู่สามีภรรยาที่ดี','いい夫婦の日 / Ii Fuufu no Hi','ความรัก / ความสัมพันธ์','วันที่ 11/22 เล่นเสียงเป็น ii fuufu หมายถึงคู่สามีภรรยาที่ดี','• ใช้เวลากับคู่รัก\n• รับประทานอาหารด้วยกัน\n• มอบดอกไม้หรือของขวัญ','วันเล่นคำ'],
+[23,11,'วันขอบคุณแรงงาน','勤労感謝の日 / Kinro Kansha no Hi','เทศกาล / วัฒนธรรม','วันหยุดราชการเพื่อยกย่องแรงงานและขอบคุณการผลิตและกิจกรรมต่าง ๆ','• ขอบคุณผู้ทำงาน\n• ใช้เวลากับครอบครัว','วันหยุดราชการ'],
+[12,12,'วันคันจิ','漢字の日 / Kanji no Hi','อื่น ๆ','วันที่สมาคมทดสอบความสามารถคันจิประกาศคันจิแห่งปีของญี่ปุ่นตามธรรมเนียม','• ติดตามคันจิแห่งปี\n• ฝึกเขียนและเรียนรู้คันจิ','กิจกรรมประจำปี'],
+[22,12,'วันเหมายัน','冬至 / Toji','วันสากล / ฤดูกาล','ช่วงกลางวันสั้นที่สุดและกลางคืนยาวที่สุดโดยประมาณในซีกโลกเหนือ','• แช่น้ำร้อนผสมส้มยูซุ\n• รับประทานฟักทอง','ธรรมเนียมฤดูกาล'],
+[24,12,'คริสต์มาสอีฟ','クリスマスイブ','เทศกาล / วัฒนธรรม','คืนก่อนวันคริสต์มาส ในญี่ปุ่นมักเป็นช่วงนัดเดต รับประทานอาหาร และแลกของขวัญ','• นัดเดตหรือรับประทานอาหาร\n• แลกของขวัญ','ธรรมเนียมร่วมสมัย'],
+[25,12,'คริสต์มาส','クリスマス','เทศกาล / วัฒนธรรม','เทศกาลคริสต์มาสที่มีการตกแต่งไฟและจัดกิจกรรมในญี่ปุ่น','• ตกแต่งต้นคริสต์มาส\n• รับประทานเค้กคริสต์มาส\n• แลกของขวัญ','กิจกรรมร่วมสมัย'],
+[1,8,'วันหน้าอก (ชื่อที่พบในบางชุมชน)','おっぱいの日 / Oppai no Hi','วันเล่นคำ','วันเกี่ยวกับหน้าอกที่มีการใช้เรียกในบางชุมชนหรือสื่อออนไลน์ วันที่อาจแตกต่างกันตามแหล่งข้อมูล จึงไม่ควรถือเป็นวันมาตรฐานระดับประเทศ','• ใช้เป็นธีมวันเล่นคำหรือคอนเทนต์สำหรับผู้ใหญ่ตามความเหมาะสม','ไม่ใช่วันหยุดราชการ; วันที่นี้เป็นข้อมูลจากรายการเดิมและควรตรวจสอบก่อนใช้อ้างอิง'],
+[8,1,'วันหน้าอก (รายการวันเล่นคำ)','おっぱいの日 / Oppai no Hi','วันเล่นคำ','มีการอ้างถึงวันนี้ในบางรายการวันเล่นคำออนไลน์ แต่ไม่ใช่วันสำคัญทางการที่มีมาตรฐานเดียวกัน','• ใช้เป็นธีมวันเล่นคำตามบริบท','วันและชื่ออาจไม่ตรงกันระหว่างแหล่งข้อมูล'],
+[8,8,'วันหน้าอก (รายการวันเล่นคำ)','おっぱいの日 / Oppai no Hi','วันเล่นคำ','มีการกล่าวถึงวันที่นี้ในบางโพสต์หรือปฏิทินเฉพาะกลุ่ม ไม่ใช่วันสำคัญระดับประเทศ','• ใช้เป็นธีมวันเล่นคำตามบริบท','ควรตรวจสอบแหล่งที่มาก่อนนำไปอ้างอิง']
+];
+let events=seed.map((x,i)=>({id:'s'+i,day:x[0],month:x[1]-1,name:x[2],jp:x[3],type:x[4],desc:x[5],do:x[6],note:x[7],custom:false}));
+let saved=localStorage.getItem('jp-special-calendar-v1');
+if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed))events=parsed}catch(e){}}
+let view=new Date();let selected=null;let editing=null;
+const $=id=>document.getElementById(id);
+months.forEach((m,i)=>{$('fmonth').add(new Option(m,i));});
+for(let y=2024;y<=2040;y++)$('year').add(new Option(y,y));
+$('year').value=view.getFullYear();
+function persist(){localStorage.setItem('jp-special-calendar-v1',JSON.stringify(events));}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function eventsAt(d,m){return events.filter(e=>e.day===d&&e.month===m).sort((a,b)=>a.name.localeCompare(b.name,'th'))}
+
+function popSpark(x,y){
+ const marks=['✦','✧','♡','✿','·'];
+ for(let i=0;i<9;i++){const s=document.createElement('span');s.className='spark';s.textContent=marks[i%marks.length];s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*130-65)+'px');s.style.setProperty('--dy',(Math.random()*-115-15)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}
+}
+let popupEventId=null;
+function openDayPopup(day,month,x,y){
+ const ev=eventsAt(day,month);if(!ev.length)return;
+ popupEventId=ev[0].id;$('popupTitle').textContent=ev.length===1?ev[0].name:ev.length+' วันพิเศษ';$('popupDate').textContent=day+' '+months[month];
+ $('popupBody').innerHTML=ev.map(e=>`<section style="padding:10px 0;border-top:1px dashed #dfc3bd"><b>${esc(e.name)}</b><div class="meta">${esc(e.jp||'')} · ${esc(e.type||'')}</div><p>${esc(e.desc||'')}</p>${e.do?`<p><b>สิ่งที่คนนิยมทำ</b><br>${esc(e.do).replace(/\\n/g,'<br>')}</p>`:''}${e.note?`<p class="meta">หมายเหตุ: ${esc(e.note)}</p>`:''}</section>`).join('');
+ $('dayPopup').showModal();if(x!==undefined)popSpark(x,y);
+}
+function render(){
+ const y=+ $('year').value,m=view.getMonth();view.setFullYear(y);
+ $('monthTitle').textContent=months[m]+' '+y;
+ const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate(),prevCount=new Date(y,m,0).getDate();
+ const cells=[];for(let i=0;i<42;i++){
+  let d,mm,muted=false;
+  if(i<first){d=prevCount-first+i+1;mm=m-1;muted=true;if(mm<0)mm=11}
+  else if(i>=first+count){d=i-first-count+1;mm=(m+1)%12;muted=true}
+  else{d=i-first+1;mm=m}
+  const ev=eventsAt(d,mm);const isToday=d===new Date().getDate()&&mm===new Date().getMonth()&&y===new Date().getFullYear();
+  const isSel=selected&&selected.day===d&&selected.month===mm;
+  cells.push(`<button class="day ${muted?'muted':''} ${isToday?'today':''} ${isSel?'selected':''}" data-day="${d}" data-month="${mm}"><span class="num">${d}</span>${ev.length?`<span class="dots">${ev.slice(0,5).map(e=>`<i class="dot ${e.type.includes('เทศกาล')?'t':e.type.includes('เล่นคำ')?'b':''}"></i>`).join('')}</span><span class="event-mini">${esc(ev[0].name)}${ev.length>1?' +'+(ev.length-1):''}</span>`:''}</button>`);
+ }
+ $('calendar').innerHTML=cells.join('');
+ document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{selected={day:+b.dataset.day,month:+b.dataset.month};render();showDetails();const r=b.getBoundingClientRect();openDayPopup(selected.day,selected.month,r.left+r.width/2,r.top+r.height/2);}));
+ if(selected)showDetails();
+}
+function showDetails(){
+ if(!selected)return;
+ const ev=eventsAt(selected.day,selected.month);
+ $('detailTitle').textContent=selected.day+' '+months[selected.month];
+ if(!ev.length){$('details').innerHTML='<p class="empty">วันนี้ยังไม่มีวันพิเศษในรายการ คุณสามารถเพิ่มวันใหม่ได้ด้วยปุ่ม “เพิ่มวันพิเศษ”</p>';return}
+ $('details').innerHTML=ev.map(e=>`<article class="event-card"><h3>${esc(e.name)}</h3><div class="meta">${esc(e.jp||'')} · ${esc(e.type||'')}</div><p>${esc(e.desc||'')}</p>${e.do?`<p><b>สิ่งที่คนนิยมทำ</b><br>${esc(e.do).replace(/\n/g,'<br>')}</p>`:''}${e.note?`<p class="meta">หมายเหตุ: ${esc(e.note)}</p>`:''}<div class="actions"><button class="small primary" data-edit="${esc(e.id)}">แก้ไข</button><button class="small" data-delete="${esc(e.id)}">ลบ</button></div></article>`).join('');
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(events.find(e=>e.id===b.dataset.edit)));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('ลบวันพิเศษนี้ใช่ไหม?')){events=events.filter(e=>e.id!==b.dataset.delete);persist();render();}});
+}
+function search(){
+ const q=$('search').value.trim().toLowerCase();
+ if(!q){$('searchResults').innerHTML='<span class="empty">พิมพ์คำค้นเพื่อค้นหาตลอดทั้งปี</span>';return}
+ const found=events.filter(e=>(e.name+' '+e.jp+' '+e.desc+' '+e.type).toLowerCase().includes(q)).sort((a,b)=>a.month-b.month||a.day-b.day);
+ $('searchResults').innerHTML=found.length?found.map(e=>`<button data-result="${esc(e.id)}"><b>${e.day} ${months[e.month]} · ${esc(e.name)}</b><br><span class="meta">${esc(e.type)}</span></button>`).join(''):'<span class="empty">ไม่พบวันพิเศษที่ตรงกับคำค้น</span>';
+ document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const e=events.find(x=>x.id===b.dataset.result);selected={day:e.day,month:e.month};view.setMonth(e.month);$('year').value=view.getFullYear();render();});
+}
+function openEditor(e=null){
+ editing=e?.id||null;$('formTitle').textContent=e?'แก้ไขวันพิเศษ':'เพิ่มวันพิเศษ';
+ $('fday').value=e?.day||selected?.day||1;$('fmonth').value=e?.month??selected?.month??view.getMonth();
+ $('fname').value=e?.name||'';$('fjp').value=e?.jp||'';$('ftype').value=e?.type||'เทศกาล / วัฒนธรรม';
+ $('fdesc').value=e?.desc||'';$('fdo').value=e?.do||'';$('fnote').value=e?.note||'';
+ $('editor').showModal();
+}
+$('eventForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const obj={id:editing||'c'+Date.now(),day:+$('fday').value,month:+$('fmonth').value,name:$('fname').value.trim(),jp:$('fjp').value.trim(),type:$('ftype').value,desc:$('fdesc').value.trim(),do:$('fdo').value.trim(),note:$('fnote').value.trim(),custom:true};
+ if(obj.day<1||obj.day>31)return alert('กรุณาใส่วันที่ระหว่าง 1–31');
+ if(editing)events=events.map(e=>e.id===editing?obj:e);else events.push(obj);
+ selected={day:obj.day,month:obj.month};view.setMonth(obj.month);$('year').value=view.getFullYear();persist();$('editor').close();render();
+});
+$('add').onclick=()=>openEditor();$('cancel').onclick=()=>$('editor').close();
+
+function changeMonth(delta){const cal=$('calendar');cal.classList.add('changing');setTimeout(()=>{view.setMonth(view.getMonth()+delta);$('year').value=view.getFullYear();render();cal.classList.remove('changing')},130)}
+$('prev').onclick=()=>changeMonth(-1);
+$('next').onclick=()=>changeMonth(1);
+$('today').onclick=()=>{view=new Date();$('year').value=view.getFullYear();selected={day:view.getDate(),month:view.getMonth()};render()};
+$('year').onchange=()=>{view.setFullYear(+$('year').value);render()};
+
+$('search').oninput=search;
+$('popupClose').onclick=()=>$('dayPopup').close();
+$('popupDone').onclick=()=>$('dayPopup').close();
+$('popupEdit').onclick=()=>{const e=events.find(x=>x.id===popupEventId);$('dayPopup').close();if(e)openEditor(e)};
+$('dayPopup').addEventListener('click',e=>{if(e.target===$('dayPopup'))$('dayPopup').close()});
+render();search();
+
+// PWA: offline cache + Android install prompt
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+let installPrompt = null;
+const installButton = document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt', (event) => {
+ event.preventDefault(); installPrompt = event; installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+ if (!installPrompt) return;
+ installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installButton.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installButton.hidden = true; });
+</script>
+</body>
+</html>
